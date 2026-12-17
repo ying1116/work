@@ -45,6 +45,17 @@ git fetch origin feature/ql_mp_tool:feature/ql_mp_tool
 # 5. 切回去
 git checkout feature/ql_mp_tool
 
+# 6. 切换到新分支
+git switch feature/ql_ocp26_pv
+```
+
+
+
+## git rebase
+
+```bash
+git rebase -i HEAD~2
+git push --force-with-lease origin personal/ying
 ```
 
 
@@ -61,5 +72,22 @@ scp CustomerTool/* root@192.168.180.14:/home/ying/samanea/Samanea_Scripts/Custom
 
 # windows 文件转 linux 格式（去 \r）
 dos2unix *.py
+
+file Samanea_Scripts/SysFileSystem/SYS_FS_NFSWriteReadWithRandPara.py
 ```
 
+```bash
+git commit --amend --no-edit
+```
+
+# 先获取远程最新分支信息
+git fetch origin
+
+# 基于远程分支创建并切换到本地分支
+git checkout -b feature/aspen origin/feature/aspen
+
+
+
+cd /home/tcnsh/farm/samanea
+git remote set-branches origin '*'
+git fetch origin

@@ -1,8 +1,13 @@
 # Camphor Tree 使用笔记
 
 > 相关文档（Confluence）：
+>
 > - [How To Start Release Test On Camphor Tree](https://scaleflux.atlassian.net/wiki/spaces/SFXPV/pages/496927366/How+To+Start+Release+Test+On+Camphor+Tree)
 > - [Camphor Tree Instructions](https://scaleflux.atlassian.net/wiki/spaces/VAL/pages/697630816/Camphor+Tree+Instructions)
+> - [https://scaleflux.atlassian.net/wiki/spaces/SFXPV/pages/1730609184/How+to+start+personal+test+for+FW+debug](https://scaleflux.atlassian.net/wiki/spaces/SFXPV/pages/1730609184/How+to+start+personal+test+for+FW+debug)
+> - [https://scaleflux.atlassian.net/wiki/spaces/SFXPV/pages/496927366/How+To+Start+Release+Test+On+Camphor+Tree](https://scaleflux.atlassian.net/wiki/spaces/SFXPV/pages/496927366/How+To+Start+Release+Test+On+Camphor+Tree)
+
+
 
 ## TestSuite 创建
 
@@ -16,6 +21,8 @@ upload file → testsuite csv：
 
 - 可以从上次 test result 中下载，筛选 case，比如 test fail 可以不跑，有些 fail 可能也不用跑，或者调整一下优先级。
 
+
+
 ### schedule
 
 crontab：更新运行 time。
@@ -24,6 +31,8 @@ crontab：更新运行 time。
 
 - 点一下 Name（蓝色），全选，删除 node，然后 back，upload node csv；**是否需要检查 node 的状态**
 - 如果没有 schedule，需要自己填写每一个配置。
+
+
 
 ### periodicTask
 
@@ -39,6 +48,8 @@ crontab：更新运行 time。
 - **scenario4**：可以从 mp 选一些 pass 的机器，自己 debug 用，可以加 comment，并且改成 case 没有的 dut，比如 asic。
 - **scenario5**：（待补充）
 
+
+
 ## MP workflow
 
 机器显示 offline，可以在 Jenkins 上（Dashboard → Nodes → [IP]）：restart。如果没反应，可以点击 configure：Host Key Verification Strategy → Non verifying...，然后 restart，等 log 显示 successfully，在 mp 上 update status to pass。
@@ -52,11 +63,15 @@ crontab：更新运行 time。
 - 如果不想被 farm 选中，需要 release
 - perf debug：性能差别不大时，考虑换一张盘试试，在 mp 里面选择一个 pass 的、盘不一样的，jenkins 上 rerun 更新 node 的配置即可
 
+
+
 ## 机器掉电 / power cycle
 
-- system info → 拿 Power Switch cmd，jenkins 需要权限：<http://192.168.39.4:8080/job/send-SystemPF/>
+- system info → 拿 Power Switch cmd，jenkins 需要权限：[http://192.168.39.4:8080/job/send-SystemPF/](http://192.168.39.4:8080/job/send-SystemPF/)
 - 或者登录 private ip：admin/1234，控制 → 继电器控制，重启，点设置：确定
 - PowerSwitch info：`curl http://admin:1234@10.35.47.148/script.cgi?run=power_cycle_outlet7`
+
+
 
 ## Farm 相关
 
@@ -65,14 +80,19 @@ crontab：更新运行 time。
 - Schedule-testSchedule：daily 拿最新的 release
 - 起一版测试，有一些机器 passed，如何更改 DUT 去给 queueing 的 case、如何看机器是否满足条件？（待研究）
 
+
+
 ## 在测试机上找 log
 
 - 打开 Jenkins 的 log，找到最下面，log dir 形如：
-  `/home/tcnsh/farm/10.35.47.102/log/UK040B16/SYS_PI_FS_MultiNSWithSystemPF.py`
+`/home/tcnsh/farm/10.35.47.102/log/UK040B16/SYS_PI_FS_MultiNSWithSystemPF.py`
 - 还可以在 `/var/log` 或者 `/samanlog` 下 → `ls -ltr` 倒序排列
+
+
 
 ## case list 管理
 
 - 如何确认 case list：Release/hotfix/Smoke/Daily/Feature？参考 [case list 文档（SharePoint）](https://netorg243736-my.sharepoint.com/:w:/g/personal/helena_li_scaleflux_com/IQDtNMEJHAGsT5SIDT192WiHAY94ABlNtWDW9Yn28yYVuaM?e=jEAQgj)
 - 如何设计 case？feature 测试会不会设计 regression test？（待思考）
 - 每次润之前挑选 caselist，是否需要花很长时间挑选？挑选出来的 case 是否过多导致 run 时间很长？（AI 工具可否帮忙）
+
